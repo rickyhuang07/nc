@@ -1,0 +1,32 @@
+class Solution:
+    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:
+        res = []
+        rows = len(heights)
+        cols = len(heights[0])
+        visited = set()
+        flag1, flag2 = False, False
+        def dfs(r, c, val):
+            nonlocal flag1, flag2
+            new = heights[r][c]
+            if new > val:
+                return
+            if r < 0 or c < 0:
+                flag1 = True
+                return 
+            if r >= rows or c >= cols:
+                flag2 = True
+                return
+            visited.add((r, c))
+            dfs(r + 1, c, new)
+            dfs(r - 1, c, new)
+            dfs(r, c + 1, new)
+            dfs(r, c - 1, new)
+            visited.remove((r, c))
+            return flag1 and flag2
+        # dfs(0, 0, 4)
+        for r in range (rows):
+            for c in range (cols):
+                flag1, flag2 = False, False
+                if dfs(r, c, heights[r][c]):
+                    res.append[r, c]
+        return res
